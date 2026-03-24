@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and progress data",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string", "format": "uri" },
+        "stats": {
+          "type": "object",
+          "properties": {
+            "tasbeehCount": { "type": "integer" },
+            "prayersCompleted": { "type": "integer" },
+            "versesRead": { "type": "integer" }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastActive": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Granular progress tracking for Quran and Azkar",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string" },
+        "type": { "type": "string", "enum": ["quran", "azkar"] },
+        "content_id": { "type": "string" },
+        "count": { "type": "integer" },
+        "last_activity": { "type": "string", "format": "date-time" }
+      },
+      "required": ["user_id", "type", "content_id", "count"]
+    },
+    "ChatHistory": {
+      "title": "ChatHistory",
+      "description": "AI Chat History",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string" },
+        "messages": { "type": "array", "items": { "type": "object" } },
+        "title": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["user_id", "messages"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents"
+    },
+    "/user_progress/{progressId}": {
+      "schema": "UserProgress",
+      "description": "Granular progress tracking documents"
+    },
+    "/chat_history/{chatId}": {
+      "schema": "ChatHistory",
+      "description": "User AI chat history"
+    }
+  }
+}
